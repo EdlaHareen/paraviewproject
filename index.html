@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar System — 3D Visualization</title>
+  <meta name="description" content="An interactive 3D solar system visualization built with Three.js — a beginner ParaView/VTK-inspired project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="solar-canvas"></canvas>
+
+  <!-- Title overlay -->
+  <div id="hud-title">
+    <span class="hud-icon">☀️</span>
+    <h1>Solar System</h1>
+    <p class="hud-subtitle">Three.js &middot; WebGL Visualization</p>
+  </div>
+
+  <!-- Controls panel -->
+  <div id="hud-controls">
+    <div class="control-row"><kbd>Drag</kbd><span>Rotate</span></div>
+    <div class="control-row"><kbd>Scroll</kbd><span>Zoom</span></div>
+    <div class="control-row"><kbd>Right-drag</kbd><span>Pan</span></div>
+  </div>
+
+  <!-- Planet info tooltip (populated by JS) -->
+  <div id="planet-info" class="hidden">
+    <span id="planet-name"></span>
+    <span id="planet-detail"></span>
+  </div>
+
+  <!-- Three.js + OrbitControls from CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
